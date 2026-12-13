@@ -13,6 +13,42 @@ article{width:min(1160px,92%);margin:0 auto 40px}section{margin-bottom:16px}h2{f
 dialog{color:inherit;background:#102531;border:1px solid #c6a66a;border-radius:18px;width:min(430px,94%);padding:32px 22px;max-height:92dvh}dialog::backdrop{background:#020e18ce;backdrop-filter:blur(7px)}dialog h2{margin:10px 0 20px}dialog .cat{max-width:300px;margin:0 auto 16px;animation:flip .52s backwards}dialog .grid{grid-template-columns:repeat(5,1fr);gap:7px}dialog:has(.grid){width:min(920px,96%)}@keyframes flip{from{opacity:0;transform:perspective(500px) rotateY(90deg)}}.close{position:absolute;right:10px;top:8px;font-size:25px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:8px}.stage{height:min(60vw,260px)}.draw{min-width:0;padding:14px 12px;font-size:14px}.draw span{margin-left:8px;padding-left:8px}nav,.row{gap:8px}b{font-size:20px}.wallet{padding:7px 11px}header{padding:0 3%}nav button{font-size:13px}h2{font-size:21px}h3{font-size:17px}p{font-size:14px}dialog .grid{grid-template-columns:repeat(2,1fr)}dialog .grid .pic{aspect-ratio:3;background-position-y:38%}dialog .grid h3{font-size:14px;margin:0 0 4px}dialog .grid .cat{margin:0;width:100%}dialog{padding:22px 12px}.count{padding:2px 5px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+body:has(dialog[open]){overflow:hidden}
+.stage{overflow:visible}
+.stage.busy .back{animation:mix 1.25s ease-in-out forwards}
+.stage.busy .back:nth-of-type(2){--dir:-1}
+.stage.busy .back:nth-of-type(3){--dir:1}
+.stage.busy .back:nth-of-type(4){animation:lift 1.25s ease-in-out forwards}
+@keyframes mix{
+18%,52%,82%,100%{transform:translate(0,0) rotate(0)}
+34%{transform:translate(calc(var(--dir)*84%),-6%) rotate(calc(var(--dir)*16deg));z-index:4}
+67%{transform:translate(calc(var(--dir)*-84%),4%) rotate(calc(var(--dir)*-13deg));z-index:2}}
+@keyframes lift{20%,60%{transform:scale(.94)}40%,78%{transform:translateY(-9%) scale(1.04)}85%{transform:perspective(700px) rotateY(0);z-index:5}100%{transform:perspective(700px) rotateY(90deg) scale(1.2);z-index:5}}
+dialog.folio{width:min(380px,96vw);max-height:98dvh;border:none;background:transparent;padding:12px;scrollbar-width:none}
+.folio .close{display:none}
+.folio::backdrop{background:#020c15e3}
+.foil{text-align:left;padding:3px;border-radius:21px;background:linear-gradient(125deg,#91642a,#fff5ba 18%,#c08a39 37%,#ffe9a3 54%,#906526 74%,#ffedb1);box-shadow:0 0 12px #ffcc6755;animation:turn .45s ease-out}
+@keyframes turn{from{transform:perspective(850px) rotateY(-87deg) scale(.8);opacity:.3}}
+.paper{background:#182932;overflow:hidden;position:relative;border-radius:18px;border:1px solid #674727}
+.paper:after{content:'';position:absolute;inset:3px;border:1px solid #f6d48d80;border-radius:15px;pointer-events:none;background:linear-gradient(115deg,transparent 41%,#fff5bd30 50%,transparent 59%) 0 0/350% 100% no-repeat;animation:glint 1.15s .15s both}
+@keyframes glint{from{background-position:100% 0}to{background-position:0 0}}
+.portrait{aspect-ratio:300/186;background:linear-gradient(transparent 68%,#182932),var(--art) var(--pos) 37.62%/682.333% auto;position:relative}
+.serial,.copies{position:absolute;top:7%;background:#10232cfa;color:#ffdf94;border:1px solid #d1af72;text-align:center;font:bold 12px/1 Arial;padding:6px 0}
+.serial{left:3%;width:35%;height:19%;display:grid;place-items:center;border-radius:6px;letter-spacing:1px}
+.copies{right:5%;width:13%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#ffdf97;color:#402706}
+.identity,.moves{position:relative;padding:0 7%}
+.identity{margin-top:-12%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}
+.identity h2{font: bold 43px/1 Georgia,serif;letter-spacing:-2px;margin:0;text-shadow:0 2px 6px #06131d}
+.identity em{width:100%;font:bold 15px Arial}
+.trait{color:#a9dfdc;font:bold 12px Arial;margin-top:10px}
+.moves{padding-block:6px 16px}
+.moves h4{margin:13px 0 4px;color:#b7c6c9;letter-spacing:1.6px;font-size:11px}
+.moves strong{font-size:18px}
+.moves p{margin:3px 0 0;font-size:15px;line-height:1.35;color:#d6e3e4}
+.seal{text-align:center;padding:14px 0 15px;background:#d6ac4b10;border-top:1px solid var(--line);color:#f5d699;font:bold 12px Arial;letter-spacing:1.5px}
+.return{margin:12px auto 0;border:1px solid #d6b67388;background:#102530;border-radius:24px;padding:10px 28px;color:#ffdc9d}
+@media(max-height:670px){dialog.folio{width:min(322px,96vw)}.moves p{font-size:14px}.moves h4{margin-top:8px}.identity h2{font-size:36px}.seal{padding:10px}.return{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <header><b><em>☾</em> Whiskerwatch</b><nav><button id="help">?</button><button id="lang"></button><strong class="wallet"><i class="coin">✦</i><span id="balance"></span></strong></nav></header>
 <main><small id="tag"></small><h1 id="titleText"></h1><p id="intro"></p>
@@ -64,17 +100,50 @@ $('progress').textContent=n+' / 6 '+(n===6?t('✦ Complete','✦ 已集齐'):t('
 $('cats').innerHTML=info.map((_,i)=>card(i)).join('')
 if(memoryOnly)$('intro').textContent=t('Storage unavailable. Progress lasts for this session only.','无法保存进度，关闭页面后将重置。')
 }
-function show(html){$('content').innerHTML=html;modal.showModal()}
+const moves=[
+['Homing magic','追踪魔法','Moonbolt','月光弹','Sends a seeking bolt toward the nearest rat.','发射一枚月光弹，自动追踪最近的老鼠。','Calls a meteor down on a cluster of rats.','召唤陨石，轰击聚集的鼠群。'],
+['Rapid fire','高速连射','Seedshot','种子连射','Rapidly pelts the nearest rat with seeds.','向最近的老鼠连续发射种子。','Scatters piercing seeds in a wide fan.','向前方扇形区域撒出能穿透敌人的种子。'],
+['Knockback','范围击退','Bell Swing','挥铃横扫','Swings a heavy bell through nearby rats.','挥动沉重的铜铃，横扫身边的老鼠。','Unleashes a shockwave that pushes rats back.','释放环形冲击波，将周围的老鼠震退。'],
+['Area damage','范围伤害','Falling Star','坠星','Drops a star on two rats standing close together.','召唤一颗星星，击中两只挨在一起的老鼠。','Showers the garden with falling meteors.','召唤流星雨，覆盖整座花园。'],
+['Healing','持续治疗','Dewdrop','露珠弹','Fires a glowing drop at the nearest rat.','向最近的老鼠射出一滴发光的露珠。','Grows a flower that heals you while you stand nearby.','让治愈之花绽放，站在花旁即可持续恢复生命。'],
+['Crowd control','减速控制','Thornshot','荆棘刺','Fires a thorn that slows the nearest rat.','射出尖刺，使最近的老鼠减速。','Leaves a trail of vines that traps and damages rats.','沿途留下藤蔓，缠住老鼠并造成伤害。']]
+let busy=false
+function show(html,full=false){
+ modal.classList.toggle('folio',full)
+ $('content').innerHTML=html
+ modal.showModal()
+ modal.scrollTop=0
+}
 function detail(i,result){
-let [name,en,cn,a,b]=info[i]
-show('<small>✦ '+(result?s.counts[i]===1?t('New guardian','首次获得'):t('Another copy','重复获得'):s.counts[i]?t('Collected','已收集'):t('Undiscovered','尚未获得'))+' ✦</small><br><br>'+card(i,true)+'<em>'+t(en,cn)+'</em><p>'+t('Active skill · ','主动技能 · ')+t(a,b)+'</p><button class="draw gold" onclick="modal.close()">'+t('Back to garden','返回花园')+'</button>')}
+ const [name,en,cn,a,b]=info[i],m=moves[i],n=s.counts[i]
+ const state=result?n===1?t('NEW GUARDIAN','首次获得'):t('DUPLICATE','重复获得'):n?t('COLLECTED','已收集'):t('PREVIEW','卡片预览')
+ show(`<div class="foil"><div class="paper">
+ <div class="portrait" style="--pos:${[47,378,709,1040,1371,1702][i]/1747*100}%">
+ <span class="serial">NO. 0${i+1} / 06</span><span class="copies">×${n}</span></div>
+ <div class="identity"><h2>${name}</h2><span class="trait">✧ ${t(m[0],m[1])}</span><em>☾  ${t(en,cn)}</em></div>
+ <div class="moves"><h4>${t('BASIC ATTACK','普通攻击')}</h4><strong>${t(m[2],m[3])}</strong><p>${t(m[4],m[5])}</p>
+ <h4>${t('ACTIVE SKILL','主动技能')}</h4><strong>${t(a,b)}</strong><p>${t(m[6],m[7])}</p></div>
+ <div class="seal">✦  ${state}  ✦</div></div></div>
+ <button autofocus class="return" onclick="modal.close()">${t('Back to garden','返回花园')}</button>`,true)}
+modal.onclick=e=>{if(e.target===modal)modal.close()}
 $('draw').onclick=()=>{
-if(modal.open)return
+if(busy||modal.open)return
 if(!s.coins){s.coins=20;render();return}
 let r=new Uint32Array(1)
 do{crypto.getRandomValues(r)}while(r[0]>=4294967292)
 let i=r[0]%6
-s.coins--;s.counts[i]++;render();detail(i,true)}
+s.coins--;s.counts[i]++;busy=true
+render()
+for(const el of document.querySelectorAll('header button,main button,#cats button'))el.disabled=true
+$('draw').textContent=t('Shuffling…','洗牌中…')
+scene.classList.add('busy')
+setTimeout(()=>{
+ scene.classList.remove('busy')
+ for(const el of document.querySelectorAll('header button,main button,#cats button'))el.disabled=false
+ busy=false
+ render()
+ detail(i,true)
+},matchMedia('(prefers-reduced-motion: reduce)').matches?0:1250)}
 $('cats').onclick=e=>{let c=e.target.closest('button');if(c)detail(+c.dataset.id,false)}
 $('lang').onclick=()=>{s.zh=!s.zh;render()}
 $('help').onclick=()=>show('<h2>'+t('How to play','玩法说明')+'</h2><p>'+t('Start with 20 free tokens. Each draw costs one token. Every guardian has a 1 in 6 chance on every draw. Duplicates add to your count.','初始赠送 20 枚代币，每次单抽消耗 1 枚。每只猫每次出现的概率均为 1/6，重复卡累计数量。')+'</p><p>'+t('At zero, claim 20 more for free. Tap a portrait to see its skill. Progress is saved in this browser on this device.','用完即可免费再领 20 枚，图鉴保留。点击头像查看技能。进度保存在本设备当前浏览器中。')+'</p>')
